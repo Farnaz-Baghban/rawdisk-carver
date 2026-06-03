@@ -1,38 +1,43 @@
-ByteCarver
-A simple raw disk file carver written in Python.
+# ByteCarver
 
-The tool scans raw disk images or drives and reconstructs files based on known file signatures.
+ByteCarver is a modular raw-disk file carver written in Python. It scans raw disk images (or physical drives) and attempts to recover files by detecting known **magic bytes / file signatures** and reconstructing the matching byte ranges.
 
-Supported formats:
+## Supported formats
+- JPEG
+- PNG
+- PDF
 
-JPEG
-PNG
-PDF
-Features
-Raw byte scanning
-Signature based detection
-Automatic file reconstruction
-Optional hashing (MD5/SHA1)
-Modular architecture
-Architecture
-scanner → detects file signatures
+## Features
+- Raw byte/block scanning
+- Signature-based file detection
+- Automatic file reconstruction and export
+- Optional hashing for recovered files (MD5/SHA1)
+- Modular, extensible architecture
 
-recovery → rebuilds files
+## Architecture
+- **scanner**: scans the input and detects file signatures
+- **recovery**: reconstructs and writes recovered files to disk
+- **validators**: reduces false positives using basic validation checks
+- **hashing**: computes hashes for recovered files (optional)
 
-validators → prevents false positives
+## Project layout
+rawdisk-carver/
+├── carver/
+│   ├── scanner.py
+│   ├── recovery.py
+│   ├── validators.py
+│   ├── hashing.py
+│   └── filesystem.py
+├── cli/
+│   └── main.py
+├── config/
+├── experiments/
+└── README.md
 
-hashing → computes hashes
+## Future work
+Fragmented file recovery
+Multi-threaded scanning for faster performance
+More file signatures and validators
+Filesystem-aware carving (where applicable)
 
-Usage
-python cli/main.py
 
-Then enter:
-
-drive path
-output directory
-block size
-Future Work
-fragmented file recovery
-multi-threaded scanning
-more file signatures
-filesystem awareness
